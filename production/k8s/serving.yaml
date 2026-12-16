@@ -42,7 +42,7 @@ spec:
               drop: ["ALL"]
           readinessProbe:
             httpGet:
-              path: /healthz
+              path: /readyz
               port: http
             periodSeconds: 5
           livenessProbe:
