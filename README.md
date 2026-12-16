@@ -1,5 +1,13 @@
 # LSK Platform ML — Aerospace Repair ML Infrastructure
 
+## Release evidence
+
+Review the [runtime source](https://github.com/nolet7/lsk-platform-ml/tree/production) and [validation entry point](https://github.com/nolet7/lsk-platform-ml/blob/production/.github/workflows/production-static-gates.yml).
+
+Six local API and evaluation tests passed on the runtime branch. Inspect the production branch for deployment manifests and static checks.
+
+Demonstrate artifact lineage, GPU scheduling, a model canary and rollback, and a restore test in a disposable environment. Record observed resource and latency results.
+
 > **Independent portfolio simulation.** Inspired by aerospace component repair workflows at companies such as Chromalloy. This project is **not** a Chromalloy-owned system, and uses synthetic data only. No customer, export-controlled, proprietary, or production data.
 
 ## CTO mandate
