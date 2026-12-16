@@ -43,3 +43,22 @@ def test_invalid_or_missing_inspection():
 def test_health_metrics():
     assert client.get("/healthz").json()["status"] == "ok"
     assert "lsk_ml_requests_total" in client.get("/metrics").text
+
+def test_ready_requires_a_valid_artifact(monkeypatch, tmp_path):
+    import json
+    from fastapi.testclient import TestClient
+    from app.main import app
+    from app.model import FEATURES
+
+    artifact = tmp_path / "model.json"
+    monkeypatch.setenv("MODEL_PATH", str(artifact))
+    client = TestClient(app)
+    assert client.get("/healthz").status_code == 200
+    assert client.get("/readyz").status_code == 503
+    artifact.write_text("{broken")
+    assert client.get("/readyz").status_code == 503
+    artifact.write_text(json.dumps({
+        "feature_names": list(FEATURES), "weights": [1, 1, 1],
+        "intercept": 0, "version": "test", "dataset_sha256": "synthetic-fixture",
+    }))
+    assert client.get("/readyz").status_code == 200
